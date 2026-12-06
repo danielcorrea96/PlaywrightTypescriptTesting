@@ -1,7 +1,7 @@
 # Playwright TypeScript Testing
 
-[![CI - Playwright Tests](https://github.com/danielcorrea96/PlaywrightTypescriptTesting/actions/workflows/playwright-ci.yml/badge.svg)](https://github.com/danielcorrea96/PlaywrightTypescriptTesting/actions/workflows/playwright-ci.yml)
-[![Test report](https://img.shields.io/badge/report-GitHub%20Pages-2ea44f)](https://danielcorrea96.github.io/PlaywrightTypescriptTesting/)
+[![CI - Playwright Tests](https://github.com/danielcorrea96/playwright-typescript-testing/actions/workflows/playwright-ci.yml/badge.svg)](https://github.com/danielcorrea96/playwright-typescript-testing/actions/workflows/playwright-ci.yml)
+[![Test report](https://img.shields.io/badge/report-GitHub%20Pages-2ea44f)](https://danielcorrea96.github.io/playwright-typescript-testing/)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Node](https://img.shields.io/badge/Node.js-20%20%7C%2022-339933?logo=nodedotjs&logoColor=white)
@@ -32,7 +32,7 @@ Show a maintainable, CI-ready Playwright setup for a real web app:
 ## Test report
 
 The HTML report of the latest run on `main` is published at
-**https://danielcorrea96.github.io/PlaywrightTypescriptTesting/**. Each CI run also keeps it as the
+**https://danielcorrea96.github.io/playwright-typescript-testing/**. Each CI run also keeps it as the
 `playwright-report` artifact, with screenshots, videos and traces of any failed test.
 
 ## Project structure

@@ -7,7 +7,7 @@ suite in `employee_automation` on every push and pull request to `main`, weekly 
 
 | Where | What |
 | --- | --- |
-| [GitHub Pages](https://danielcorrea96.github.io/PlaywrightTypescriptTesting/) | HTML report of the latest run on `main` |
+| [GitHub Pages](https://danielcorrea96.github.io/playwright-typescript-testing/) | HTML report of the latest run on `main` |
 | `playwright-report` artifact of each run | Same HTML report, kept 14 days; includes screenshots, videos and traces of failures |
 | Run summary | Status and links to the report |
 | README badge | Status of the latest run on `main` |

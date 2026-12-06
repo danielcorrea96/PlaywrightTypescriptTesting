@@ -9,8 +9,8 @@
 ## Install
 
 ```bash
-git clone https://github.com/danielcorrea96/PlaywrightTypescriptTesting.git
-cd PlaywrightTypescriptTesting/employee_automation
+git clone https://github.com/danielcorrea96/playwright-typescript-testing.git
+cd playwright-typescript-testing/employee_automation
 
 npm ci                                     # install exact versions from package-lock.json
 npx playwright install --with-deps chromium  # the suite runs on Chromium
