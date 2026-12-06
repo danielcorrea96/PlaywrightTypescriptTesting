@@ -35,8 +35,6 @@ The HTML report of the latest run on `main` is published at
 **https://danielcorrea96.github.io/PlaywrightTypescriptTesting/**. Each CI run also keeps it as the
 `playwright-report` artifact, with screenshots, videos and traces of any failed test.
 
-![Playwright HTML report](docs/images/playwright-report.png)
-
 ## Project structure
 
 ```
