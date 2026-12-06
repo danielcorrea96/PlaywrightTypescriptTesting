@@ -16,7 +16,7 @@ export class RegistrationPage extends BasePage {
   }
 
   async goto() {
-    await this.page.goto('https://eaapp.somee.com/Account/Register').catch(() => {});
+    await this.page.goto('/Account/Register').catch(() => {});
     await this.waitForForm();
   }
 

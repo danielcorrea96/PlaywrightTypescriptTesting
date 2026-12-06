@@ -16,7 +16,7 @@ export class DashboardPage extends BasePage {
   }
 
   async goto() {
-    await this.page.goto('https://eaapp.somee.com/Home/Dashboard').catch(() => {});
+    await this.page.goto('/Home/Dashboard').catch(() => {});
   }
 
   async getMetrics(): Promise<DashboardMetrics> {

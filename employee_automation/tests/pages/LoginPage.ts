@@ -8,7 +8,7 @@ export class LoginPage {
 
   async goto(returnUrl = '/Employee/Create') {
     const encoded = encodeURIComponent(returnUrl);
-    await this.page.goto(`https://eaapp.somee.com/Account/Login?ReturnUrl=${encoded}`);
+    await this.page.goto(`/Account/Login?ReturnUrl=${encoded}`);
     await expect(this.page.getByRole('heading', { name: /Welcome back/i })).toBeVisible();
   }
 

@@ -1,18 +1,23 @@
 {
-  "name": "proyect-one",
+  "name": "employee-automation",
   "version": "1.0.0",
-  "description": "",
-  "main": "hi.js",
-  "scripts": {
-    "test": "npx playwright test",
-    "test:playwright": "npx playwright test",
-    "show-report": "npx playwright show-report"
+  "private": true,
+  "description": "End-to-end UI tests for the EAEmployee demo app with Playwright Test and TypeScript (Page Object Model, fixtures, CI with HTML report).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.0.0",
+    "dotenv": "^17.4.2",
+    "typescript": "^5.9.0"
   }
 }

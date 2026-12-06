@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ForgotPasswordPage } from '../../tests/pages/ForgotPasswordPage';
+import { ForgotPasswordPage } from '../pages/ForgotPasswordPage';
 
 test.describe('Forgot Password', () => {
   test('forgot password with valid email', async ({ page }) => {
