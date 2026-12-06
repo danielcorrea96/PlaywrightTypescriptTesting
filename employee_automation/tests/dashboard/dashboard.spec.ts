@@ -1,5 +1,5 @@
-import { test, expect } from '../../tests/fixtures/authFixture';
-import { DashboardPage } from '../../tests/pages/DashboardPage';
+import { test, expect } from '../fixtures/authFixture';
+import { DashboardPage } from '../pages/DashboardPage';
 
 test.describe('Dashboard Analytics', () => {
   test('dashboard metrics load correctly', async ({ loggedInPage: page }) => {

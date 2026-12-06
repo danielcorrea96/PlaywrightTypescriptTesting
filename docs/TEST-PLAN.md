@@ -8,14 +8,14 @@ This test plan uses Behavior-Driven Development (BDD) style scenarios to verify 
 
 ### Scenario: Successful login with valid admin credentials
 - Given the user is on the Login page
-- When the user enters `admin` as User Name and `password` as Password
+- When the user enters the admin User Name and Password (from `ADMIN_USERNAME` / `ADMIN_PASSWORD`)
 - And the user clicks Sign In
 - Then the user is redirected to `/Employee/Create`
 - And no login error is displayed
 
 ### Scenario: Failed login with incorrect password
 - Given the user is on the Login page
-- When the user enters `admin` as User Name and `pasword` as Password
+- When the user enters the admin User Name and a wrong Password
 - And the user clicks Sign In
 - Then the error message `Invalid login attempt.` is displayed
 - And the user remains on the login page

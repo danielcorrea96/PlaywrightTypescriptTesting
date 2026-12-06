@@ -2,59 +2,90 @@ name: CI - Playwright Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # weekly run, Monday 06:00 UTC, to catch changes in the app under test
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: employee_automation
+    env:
+      BASE_URL: https://eaapp.somee.com
+      ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
-
-      - name: Cache npm
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('employee_automation/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          node-version: 22
+          cache: npm
+          cache-dependency-path: employee_automation/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
         id: run_tests
-        run: npx playwright test --reporter=dot --reporter=html
-
+        run: npx playwright test
 
       - name: Upload Playwright HTML report
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: employee_automation/playwright-report
+          retention-days: 14
+
+      - name: Upload Pages artifact
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: employee_automation/playwright-report
 
       - name: Write Actions summary
-        if: always()
+        if: ${{ !cancelled() }}
         run: |
-          echo "## Playwright Test Summary" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- Status: ${{ steps.run_tests.outcome }}" >> $GITHUB_STEP_SUMMARY
-          echo "- HTML report artifact: playwright-report (download from Artifacts)" >> $GITHUB_STEP_SUMMARY
-          echo "- Logs: see the 'Run Playwright tests' step for details." >> $GITHUB_STEP_SUMMARY
+          {
+            echo "## Playwright Test Summary"
+            echo ""
+            echo "- Status: ${{ steps.run_tests.outcome }}"
+            echo "- HTML report: \`playwright-report\` artifact of this run"
+            echo "- Latest report from main: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-
-      # Test summary is published by the separate `playwright-report` workflow
-      # which runs after CI and processes the uploaded `junit-results` artifact.
+  publish-report:
+    needs: test
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy report to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

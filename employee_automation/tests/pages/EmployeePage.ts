@@ -1,5 +1,6 @@
 import { Page, expect, Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { env } from '../../config/env';
 
 export interface EmployeeData {
   name: string;
@@ -17,12 +18,12 @@ export class EmployeePage extends BasePage {
     this.page = page;
   }
   async gotoCreate() {
-    await this.page.goto('https://eaapp.somee.com/Employee/Create').catch(() => {});
+    await this.page.goto('/Employee/Create').catch(() => {});
     // some deployments redirect to login; handle by authenticating if needed
     if (this.page.url().includes('/Account/Login')) {
       const { LoginPage } = await import('./LoginPage');
       const login = new LoginPage(this.page);
-      await login.login('admin', 'password');
+      await login.login(env.adminUsername, env.adminPassword);
       await this.page.waitForURL(/.*Employee.*/).catch(() => {});
     }
     await expect(this.page).toHaveURL(/\/Employee\/Create|\/Employee/);
@@ -43,7 +44,7 @@ export class EmployeePage extends BasePage {
   }
 
   async gotoList() {
-    await this.page.goto('https://eaapp.somee.com/Employee');
+    await this.page.goto('/Employee');
     await expect(this.page).toHaveTitle(/Employee List|EAEmployee/i);
   }
 

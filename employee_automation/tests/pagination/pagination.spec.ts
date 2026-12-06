@@ -1,8 +1,8 @@
-import { test, expect } from '../../tests/fixtures/authFixture';
+import { test, expect } from '../fixtures/authFixture';
 
 test.describe('Pagination', () => {
   test('navigate employee list pages', async ({ loggedInPage: page }) => {
-    await page.goto('https://eaapp.somee.com/Employee');
+    await page.goto('/Employee');
     // try click page 2
     const pageTwo = page.locator('a', { hasText: '2' }).first();
     await pageTwo.click().catch(() => {});
@@ -10,7 +10,7 @@ test.describe('Pagination', () => {
   });
 
   test('pagination boundary behavior - last page', async ({ loggedInPage: page }) => {
-    await page.goto('https://eaapp.somee.com/Employee');
+    await page.goto('/Employee');
     const numericLinks = page.locator('a').filter({ hasText: /\d+/ });
     const last = numericLinks.last();
     await last.click().catch(() => {});

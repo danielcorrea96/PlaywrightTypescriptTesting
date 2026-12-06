@@ -1,4 +1,4 @@
-import { test, expect } from '../../tests/fixtures/authFixture';
+import { test, expect } from '../fixtures/authFixture';
 import { EmployeePage } from '../pages/EmployeePage';
 
 test.describe('Search and Filter', () => {

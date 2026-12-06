@@ -1,15 +1,17 @@
-import base, { Page } from '@playwright/test';
+import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
+import { env } from '../../config/env';
 
-export const test = base.test.extend<{ loggedInPage: Page }>({
+/** `loggedInPage`: a page already authenticated as the admin user. */
+export const test = base.extend<{ loggedInPage: Page }>({
   loggedInPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
-    await loginPage.fillCredentials('admin', 'password');
+    await loginPage.fillCredentials(env.adminUsername, env.adminPassword);
     await loginPage.submit();
     await loginPage.expectLoggedIn();
     await use(page);
-  }
+  },
 });
 
-export const expect = test.expect;
+export { expect };

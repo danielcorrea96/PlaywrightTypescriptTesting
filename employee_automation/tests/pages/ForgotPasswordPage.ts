@@ -9,7 +9,7 @@ export class ForgotPasswordPage extends BasePage {
   }
 
   async goto() {
-    await this.page.goto('https://eaapp.somee.com/Account/ForgotPassword').catch(() => {});
+    await this.page.goto('/Account/ForgotPassword').catch(() => {});
     await this.waitForForm();
   }
 
